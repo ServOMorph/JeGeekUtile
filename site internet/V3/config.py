@@ -1,8 +1,9 @@
 import os
+import secrets
 from datetime import timedelta
 
 class Config:
-    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-prod')
+    SECRET_KEY = os.getenv('SECRET_KEY') or secrets.token_hex(32)
     SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL', 'sqlite:///jegeekutile.db')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 

@@ -174,8 +174,8 @@ def _validate_runtime_config(app):
     if app.config.get('TESTING'):
         return
 
-    if app.config.get('SECRET_KEY') == 'dev-secret-key-change-in-prod':
-        app.logger.warning('SECRET_KEY par défaut détectée; remplace-la avant mise en production.')
+    if os.getenv('SECRET_KEY', '') in ('', 'dev-secret-key-change-in-prod'):
+        app.logger.warning('SECRET_KEY absente ou par défaut : à définir avant mise en production (sinon clé aléatoire à chaque lancement).')
 
     if app.config.get('PASSWORD_RESET_SALT') == 'reset-salt-change-in-prod':
         app.logger.warning('PASSWORD_RESET_SALT par défaut détecté; remplace-le avant mise en production.')
